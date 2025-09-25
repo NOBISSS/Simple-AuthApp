@@ -1,0 +1,57 @@
+
+**AUTHORIZATIONA AND AUTHENTICATION:
+
+JWT TOKEN COMBINATION OF HEADER,PAYLOAD,VERFIY SIGNATURE 
+
+ENCRY MAI DECRYPT KAR SAKTE HAI USING DECRYPTION PROCESS
+EX. DES ,AES ALGORITHM
+
+HASHING SE NORMAL STRING KA RASHTA NAHI HAI
+MD5 FAMOUS ALGORITHM
+
+SIGN METHOD : PASS PAYLOAD , JWT
+
+
+WHEN PASSING COOKIE
+
+const payload={
+            email:user.email,
+            id:user._id,
+            role:user.role,
+        }
+        //VERIFY PASSWORD AND GENERATE JWT TOKEN
+        if(await bcrypt.compare(password,user.password)){
+            //PASSWORD MATCHED
+            let token=jwt.sign(payload,
+                               process.env.JWT_SECRET,
+                              {
+                               expiresIn:"2h"
+                              });
+
+            user.token=token;
+            user.password=undefined;
+            res.cookie("token",token,options).status(200).json({
+                success:true,
+                token,
+                user,
+                message:"USER LOGGED SUCCESSFULLY"
+            })
+
+
+
+MIDDLEWARE :
+REQUEST SE SERVER KE BICH MAI PAKDA AND EXECUTE LOGIC ON REQUEST
+3 types of MIDDLEWARE right
+AUTHENTICATION check
+
+COOKIE,HEADER,BODY : TOKEN 
+
+COOKIE-PARSER AND BODY-PARSER
+SECURE WAY IS HEADER TO SEND TOKEN (BEARER TOKEN)
+HEADER KE UNDER TOKEN KO PARSE KARNE KA WAY
+FORMAT: KEY KE UNDER BHEJNA PADEGA AUTHORIZATION OR VALUE KE UNDER LIKHNA PADEGA BEARER BADMAI EK SPACE and Token Value
+
+req.header("Authorization").replace("BEARER ","")
+YEH SYNTAX KYA KEHNA CHAHTA HAI KIE REQ KE UNDER HEADER KE UNDER AUTHORIZATION KIE VALUE AND USKE BAAD JAHA PER BEARER SPACE LIKHA HOGA VAHA PER EMPTY STRING SE VOH REPLACE HO JAYEGA OR LAST MAI HAME HAMARA TOKEN MIL JAYEGA
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBhcnRoMTIzNEBnbWFpbC5jb20iLCJpZCI6IjY4MjZkNTFiZTc4MGE5NTVlN2M0Njk2MCIsInJvbGUiOiJTdHVkZW50IiwiaWF0IjoxNzQ3Mzc1OTE4LCJleHAiOjE3NDczODMxMTh9.L6fcVSeILjL3GA9kP2hnVyVdJdu4BpdzZHrEDwgY9LI
